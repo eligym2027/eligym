@@ -1,0 +1,117 @@
+/* חלקים שחוזרים בכמה מסכים: כפתורים, כרטיסים, טפסים, חלון אישור */
+.stack { display: grid; gap: 16px; }
+.stack-small { display: grid; gap: 8px; }
+.stack > *, .stack-small > * { min-width: 0; }
+
+.card {
+  padding: 16px;
+  background: var(--gray-900);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--gray-600);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+}
+.btn-main { background: var(--white); border-color: var(--white); color: var(--black); }
+.btn-wide { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.link-btn {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--gray-300);
+  text-decoration: underline;
+}
+
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; }
+input[type="text"], input[type="tel"], input[type="email"],
+input[type="time"], input[type="number"], textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-600);
+  border-radius: 8px;
+  background: var(--black);
+  color: var(--white);
+  font: inherit;
+}
+textarea { min-height: 96px; resize: vertical; }
+input[type="tel"], input[type="email"] { direction: ltr; text-align: right; }
+input[type="file"] { width: 100%; font: inherit; font-size: 0.9rem; }
+
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--gold);
+}
+
+.error { font-weight: 600; }
+.error:not(:empty)::before { content: "שים לב: "; color: var(--gold); }
+
+.tag {
+  flex: none;
+  padding: 2px 10px;
+  border: 1px solid var(--gray-600);
+  border-radius: 99px;
+  font-size: 0.85rem;
+}
+.tag-gold { border-color: var(--gold); color: var(--gold); }
+
+.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.row > :first-child { min-width: 0; }
+
+.photo {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 8px;
+}
+
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--gray-600);
+  border-radius: var(--radius);
+  background: var(--gray-900);
+  color: var(--white);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+.toast {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  max-width: 528px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--black);
+  font-weight: 600;
+  text-align: center;
+  visibility: hidden;
+}
+.toast.show { visibility: visible; }

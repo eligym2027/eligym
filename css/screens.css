@@ -1,0 +1,85 @@
+/* עיצוב של מסכים מסוימים */
+
+/* הכותרת הגדולה במסך הכניסה ובמסך הראשון */
+.brand { padding: 4px 0; text-align: center; }
+/* lighten גורם לרקע השחור של הלוגו להשתלב ברקע של האפליקציה, בלי לשנות את הקובץ */
+.logo {
+  display: block;
+  width: 190px;
+  aspect-ratio: 1206 / 1258;
+  margin: 0 auto;
+  mix-blend-mode: lighten;
+}
+.brand h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.brand p { color: var(--gray-300); }
+
+/* שורה עליונה: שם המשתמש והחלפה */
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray-300);
+  font-size: 0.9rem;
+}
+
+/* כמה מתאמנים עכשיו */
+.count { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+.count small { font-size: 1.1rem; font-weight: 400; color: var(--gray-300); }
+.meter { display: flex; gap: 4px; height: 12px; }
+.meter span { flex: 1; border-radius: 3px; background: var(--gray-800); }
+.meter span.on { background: var(--gold); }
+
+.visit-btn { min-height: 76px; font-size: 1.5rem; font-weight: 700; }
+
+/* ההודעה מהמנהל */
+.notice { background: var(--white); color: var(--black); }
+.notice p { white-space: pre-wrap; }
+.notice .muted { color: #555; }
+
+/* הנוהל */
+.nohal ol { margin: 6px 0 16px; padding-inline-start: 30px; }
+.nohal li { margin-bottom: 6px; }
+
+/* תפריט תחתון */
+.nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--gray-900);
+  border-top: 1px solid var(--gray-800);
+}
+.nav button {
+  flex: 1;
+  max-width: 187px;
+  min-height: 64px;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: none;
+  color: var(--gray-300);
+  font-weight: 600;
+}
+.nav button[aria-current="page"] { border-top-color: var(--gold); color: var(--white); }
+
+/* תפריט פנימי במסך המנהל */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--gray-600);
+  border-radius: 99px;
+  background: none;
+  color: var(--white);
+}
+.tabs button[aria-current="true"] { background: var(--white); border-color: var(--white); color: var(--black); font-weight: 700; }
+
+.demo-user { text-align: right; }
+.demo-user span { display: block; font-weight: 400; font-size: 0.9rem; color: var(--gray-300); }
