@@ -3,9 +3,9 @@
   var el = ELI.el;
   ELI.adminTab = 'members';
 
-  ELI.screenAdmin = function (user) {
-    var pending = ELI.store.data.users.filter(function (u) { return u.status === 'pending'; }).length;
-    var faults = ELI.store.openFaults().length;
+  ELI.screenAdmin = function (state) {
+    var pending = state.admin.users.filter(function (u) { return u.status === 'pending'; }).length;
+    var faults = state.faults.length;
     var tabs = [
       ['members', 'מתאמנים' + (pending ? ' (' + pending + ')' : ''), ELI.adminMembers],
       ['now', 'מי נמצא', ELI.adminNow],
@@ -25,9 +25,10 @@
             ELI.adminTab = tab[0];
             ELI.resetAdminMembers();
             ELI.render();
+            ELI.refreshQuietly();
           }
         }, tab[1]);
       })),
-      active[2](user));
+      active[2](state));
   };
 })();

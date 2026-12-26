@@ -1,11 +1,10 @@
 // המסך הראשון: הודעה, כמה מתאמנים עכשיו, שעות וכפתור כניסה/יציאה
-ELI.screenHome = function (user) {
+ELI.screenHome = function (state) {
   var el = ELI.el;
-  var store = ELI.store;
-  var settings = store.data.settings;
-  var message = store.data.message;
-  var count = store.present().length;
-  var visit = store.visitOf(user);
+  var settings = state.settings;
+  var message = state.message;
+  var count = state.count;
+  var visit = state.myVisit;
 
   var meter = el('div', { class: 'meter', 'aria-hidden': 'true' });
   for (var i = 0; i < settings.max; i++) meter.append(el('span', { class: i < count ? 'on' : '' }));
@@ -23,16 +22,16 @@ ELI.screenHome = function (user) {
       count >= settings.max && el('p', { class: 'tag tag-gold' }, 'חדר הכושר מלא כרגע')),
     el('section', { class: 'stack-small' },
       ELI.button(visit ? 'יצאתי' : 'נכנסתי', function () {
-        if (visit) store.leave(user); else store.enter(user);
-        ELI.render();
-        ELI.toast(visit ? 'היציאה נרשמה' : 'הכניסה נרשמה. אימון נעים!');
+        return visit
+          ? ELI.act('gym_leave', {}, 'היציאה נרשמה')
+          : ELI.act('gym_enter', {}, 'הכניסה נרשמה. אימון נעים!');
       }, 'btn-main btn-wide visit-btn'),
       el('p', { class: 'muted small' }, visit
-        ? 'נכנסת בשעה ' + ELI.time(visit.in) + '. בלי סימון יציאה, היציאה תירשם לבד אחרי שעתיים.'
+        ? 'נכנסת בשעה ' + ELI.time(visit) + '. בלי סימון יציאה, היציאה תירשם לבד אחרי שעתיים.'
         : 'לוחצים כשמגיעים לחדר הכושר.')),
     el('section', { class: 'card row' },
       el('div', {},
         el('h2', {}, 'שעות הפתיחה'),
         el('p', {}, 'כל יום, ' + settings.open + ' עד ' + settings.close)),
-      el('span', { class: 'tag' }, store.isOpenNow() ? 'פתוח עכשיו' : 'סגור עכשיו')));
+      el('span', { class: 'tag' }, ELI.isOpenNow(settings) ? 'פתוח עכשיו' : 'סגור עכשיו')));
 };

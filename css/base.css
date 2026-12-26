@@ -42,11 +42,3 @@ h3 { font-size: 1.05rem; line-height: 1.35; }
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
-
-.demo-note {
-  padding: 6px 16px;
-  background: var(--gray-800);
-  color: var(--gray-300);
-  font-size: 0.8rem;
-  text-align: center;
-}

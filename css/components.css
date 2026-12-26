@@ -38,7 +38,7 @@ button { font: inherit; cursor: pointer; }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; }
 input[type="text"], input[type="tel"], input[type="email"],
-input[type="time"], input[type="number"], textarea {
+input[type="time"], input[type="number"], input[type="password"], textarea {
   width: 100%;
   min-height: 48px;
   padding: 10px 12px;
@@ -49,7 +49,7 @@ input[type="time"], input[type="number"], textarea {
   font: inherit;
 }
 textarea { min-height: 96px; resize: vertical; }
-input[type="tel"], input[type="email"] { direction: ltr; text-align: right; }
+input[type="tel"], input[type="email"], input[type="password"] { direction: ltr; text-align: right; }
 input[type="file"] { width: 100%; font: inherit; font-size: 0.9rem; }
 
 .check {
@@ -115,3 +115,6 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
   visibility: hidden;
 }
 .toast.show { visibility: visible; }
+
+.temp-code { font-size: 2.4rem; font-weight: 700; letter-spacing: 0.15em; text-align: center; }
+[hidden] { display: none !important; }

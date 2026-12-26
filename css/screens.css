@@ -81,5 +81,3 @@
 }
 .tabs button[aria-current="true"] { background: var(--white); border-color: var(--white); color: var(--black); font-weight: 700; }
 
-.demo-user { text-align: right; }
-.demo-user span { display: block; font-weight: 400; font-size: 0.9rem; color: var(--gray-300); }
